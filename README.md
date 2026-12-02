@@ -1,34 +1,46 @@
-# macro-asset-forecasting-sarimax
-Time-series forecasting of S&amp;P 500 and Gold prices using SARIMAX (2026 outlook)
-# Macro Asset Forecasting using SARIMAX (2026 Outlook)
+# Macro Asset Forecasting with SARIMAX
 
-This project applies SARIMAX time-series models to forecast:
-- **S&P 500 Index**
-- **Gold Prices**
+A finance-focused research project analyzing monthly S&P 500 index and gold-futures price series with SARIMAX forecasting and uncertainty intervals. This is a research demonstration, **not** a live trading system or investment recommendation.
 
-using monthly data through 2025, with probabilistic forecasts for 2026.
+## Existing work
 
-## Assets Covered
-- S&P 500 Index (^GSPC)
-- Gold Futures (GC=F)
+- [S&P 500 analysis notebook](macro-asset-forecasting-sarimax/S%26P500%20prediction.ipynb)
+- [Gold analysis notebook](macro-asset-forecasting-sarimax/Gold%20price%20prediction.ipynb)
+- Data source: Yahoo Finance via `yfinance`; S&P 500 index (`^GSPC`) and gold futures (`GC=F`)
+- Forecasting tools: Python, pandas, statsmodels SARIMAX, and matplotlib
+- Methods already present: stationarity testing, SARIMAX specification and fitting, historical plots, and forecast confidence intervals
 
-## Methodology
-- Monthly data from Yahoo Finance
-- Stationarity testing using Augmented Dickey-Fuller
-- SARIMAX modeling with confidence intervals
-- Forecast horizon: 12 months (2026)
+## Existing figures
 
-## Results
+**S&P 500 forecast**
 
-### S&P 500 Forecast (2026)
-![S&P 500](figures/sp500_2026_forecast.png)
+![S&P 500 2026 forecast](macro-asset-forecasting-sarimax/Figures/sp500_2026_forecast_linkedin.png)
 
-### Gold Forecast (2026)
-![Gold](figures/gold_2026_forecast.png)
+**Gold forecast**
 
-## Notes
-- This is not a trading strategy
-- Intended for macro trend analysis and uncertainty assessment
+![Gold 2026 forecast](macro-asset-forecasting-sarimax/Figures/gold_forecast_2026.png)
 
-## Tools
-Python, pandas, statsmodels, yfinance, matplotlib
+## Reproduce the notebooks
+
+1. Use Python 3.11+ and a virtual environment.
+2. Install dependencies: `pip install -r requirements.txt`.
+3. Open notebooks in Jupyter and run cells from top to bottom.
+4. Internet access is required to download the underlying market data. Results can differ if a data vendor revises historical prices.
+
+## Validation work before this is interview-ready
+
+- [ ] Set an explicit train/validation/test cutoff and guard against look-ahead bias.
+- [ ] Compare SARIMAX with a simple last-value or seasonal-naive benchmark.
+- [ ] Report out-of-sample MAE and RMSE for both assets.
+- [ ] Record forecast interval coverage, residual checks and failure modes.
+- [ ] Put reusable loading/model/evaluation functions under `src/`.
+- [ ] Add automated smoke tests and a documented reproducible run.
+- [ ] Explain whether each model actually uses external regressors; do not present a univariate SARIMA specification as a macro-causal model.
+
+## Interpretation cautions
+
+Forecast confidence intervals reflect modeling assumptions, not guaranteed future price bounds. Commodity futures, index levels and investable ETF returns are not interchangeable. Backtests and forecasts require careful timing, corporate-action adjustments where relevant, and realistic transaction costs.
+
+## Current status
+
+**Research prototype:** the original forecasting notebooks and charts are available; audited out-of-sample performance metrics are not yet documented. See the checklist above for the next validation sprint.
